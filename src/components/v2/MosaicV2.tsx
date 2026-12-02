@@ -16,13 +16,6 @@ import { Icon } from '@/components/ui/Icon';
 const COLS = 4;
 /** Phones show the first rows of the first two columns only. */
 const MOBILE_ROWS = 3;
-/** Column drift (yPercent across the section) and resting offsets: four speeds read as depth. */
-const DRIFT = [
-  [6, -10],
-  [16, -22],
-  [2, -14],
-  [20, -26],
-];
 const OFFSET = ['', 'lg:mt-28', 'lg:mt-10', 'lg:mt-40'];
 const ECHOES = 3;
 
@@ -63,7 +56,9 @@ function Tile({ media, tile }: { media: MediaSlot; tile: TileData }) {
         onPointerLeave={() => setHover(false)}
         className="group relative aspect-[9/16] overflow-hidden rounded-[1.5rem] bg-ink-2 ring-1 ring-cream/10 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] hover:scale-[1.03]"
       >
-        <Video media={media} mode="hover" active={hover} sizes="(min-width: 1024px) 14vw, 45vw" className="absolute inset-0" />
+        <div data-tile-media className="absolute inset-0">
+          <Video media={media} mode="hover" active={hover} sizes="(min-width: 1024px) 14vw, 45vw" className="absolute inset-0" />
+        </div>
         <Label tile={tile} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
         <span className="absolute bottom-3.5 left-3.5 grid size-8 place-items-center rounded-full bg-cream/90 text-ink transition-[transform,opacity] duration-500 group-hover:scale-75 group-hover:opacity-0">
@@ -84,8 +79,7 @@ export function MosaicV2() {
   useNearGSAP(root, (el) => {
     const q = gsap.utils.selector(el);
     const mm = gsap.matchMedia();
-    mm.add({ motion: mq.motionOK, desktop: mq.desktop }, (ctx) => {
-      if (!ctx.conditions?.motion) return;
+    mm.add(mq.motionOK, () => {
       // Headline lines rise in, and rewind when you scroll back above.
       gsap.from(q('[data-line]'), { yPercent: 105, rotate: 2.5, transformOrigin: '0% 100%', duration: flow.dur, stagger: 0.12, ease: flow.ease, scrollTrigger: { trigger: q('[data-headline]')[0], start: flow.start, ...flow.toggle } });
       // Echoes spread out of the word while the section passes.
@@ -95,12 +89,12 @@ export function MosaicV2() {
         { yPercent: (i) => (i + 1) * 30, autoAlpha: (i) => 0.42 - i * 0.12, ease: 'none', scrollTrigger: { trigger: q('[data-headline]')[0], start: 'top 70%', end: 'top 15%', scrub: flow.scrub } },
       );
       // Tiles settle in as they enter, following the scroll.
-      q('[data-tile]').forEach((t) => {
-        gsap.fromTo(t, { autoAlpha: 0, y: 80, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 102%', end: 'top 68%', scrub: flow.scrub } });
+      q('[data-tile]').forEach((t, i) => {
+        gsap.fromTo(t, { autoAlpha: 0, y: 80, scale: 0.9, rotate: i % 2 ? 4 : -4 }, { autoAlpha: 1, y: 0, scale: 1, rotate: 0, ease: 'power2.out', scrollTrigger: { trigger: t, start: 'top 102%', end: 'top 68%', scrub: flow.scrub } });
       });
-      if (!ctx.conditions.desktop) return;
-      q('[data-col]').forEach((col, i) => {
-        gsap.fromTo(col, { yPercent: DRIFT[i][0] }, { yPercent: DRIFT[i][1], ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+      // Footage glides inside each frame while it crosses the screen: depth without moving the layout.
+      q('[data-tile-media]').forEach((m) => {
+        gsap.fromTo(m, { yPercent: -8, scale: 1.2 }, { yPercent: 8, scale: 1.2, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     });
     return () => mm.revert();
@@ -142,7 +136,7 @@ export function MosaicV2() {
 
         <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-5">
           {columns.map((items, c) => (
-            <div key={c} data-col className={cn('flex flex-col gap-4 sm:gap-5', OFFSET[c], c >= 2 && 'max-lg:hidden')}>
+            <div key={c} className={cn('flex flex-col gap-4 sm:gap-5', OFFSET[c], c >= 2 && 'max-lg:hidden')}>
               {items.map((t, r) => (
                 <div key={r} className={cn(r >= MOBILE_ROWS && 'max-lg:hidden')}>
                   {t.m === undefined ? <RosterPlaceholder tile={t} /> : <Tile media={assets.mosaic[t.m]} tile={t} />}
