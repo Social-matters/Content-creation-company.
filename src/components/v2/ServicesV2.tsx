@@ -13,7 +13,7 @@ import { Icon } from '@/components/ui/Icon';
 import { Eyebrow } from '@/components/ui/Badge';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 
-const TONE = ['bg-cream', 'bg-orange', 'bg-white', 'bg-cream-2'];
+const TONE = ['bg-cream', 'bg-orange', 'bg-white', 'bg-cream-2', 'bg-orange'];
 const pricingCta = ({ key, title }: { key: string; title: string }) => ({ label: services.pricingLink, href: serviceEnquiryHref(key), context: title });
 
 /** Stand-in panel for celebrity / actor work until licensed imagery is supplied (no real people). */
@@ -64,7 +64,7 @@ export function ServicesV2() {
   });
 
   return (
-    <section ref={root} id={services.id} className="relative bg-ink pb-[var(--section-y)] pt-[var(--section-y)] text-cream">
+    <section ref={root} id={services.id} className="relative bg-ink pb-[var(--section-y)] pt-[clamp(1.5rem,3vw,2.5rem)] text-cream">
       <div className="container-x">
         <SectionIntro label={services.label} headline={services.headline} body={services.body} tone="dark" layout="split" />
 

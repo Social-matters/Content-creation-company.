@@ -107,7 +107,7 @@ export function MosaicV2() {
   });
 
   return (
-    <section ref={root} id={mosaic.id} className="relative scroll-mt-0 overflow-hidden bg-ink py-[var(--section-y)] text-cream">
+    <section ref={root} id={mosaic.id} className="relative scroll-mt-0 overflow-hidden bg-ink pb-[clamp(2rem,4vw,3rem)] pt-[var(--section-y)] text-cream">
       <div className="container-x grid gap-20 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-[clamp(3.5rem,6vw,7rem)]">
         <div className="flex flex-col gap-8 lg:sticky lg:top-[24vh] lg:h-fit">
           <Eyebrow>{mosaic.label}</Eyebrow>

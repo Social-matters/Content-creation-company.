@@ -7,7 +7,6 @@ import { clients, type ClientLogo } from '@/content/clients';
 import { clientsV2 as copy } from '@/content/v2/home';
 import { useUIActions } from '@/components/providers/UIProvider';
 import { Eyebrow } from '@/components/ui/Badge';
-import { Marquee } from '@/components/ui/Marquee';
 import { Icon } from '@/components/ui/Icon';
 import { useRevealChildren } from '@/components/ui/Reveal';
 
@@ -64,25 +63,6 @@ export function HeroClientStrip() {
   );
 }
 
-const byName = new Map(clients.map((c) => [c.name, c]));
-const names = clients.map((c) => c.name);
-
-/** Full-width logo band: the same scroll-reactive marquee as the text bands. */
-export function ClientBand() {
-  return (
-    <section aria-label={copy.title} className="border-y border-cream/10 bg-ink py-9 sm:py-12">
-      <Marquee
-        items={names}
-        speed={38}
-        separator={null}
-        copies={2}
-        itemClassName="px-7 sm:px-12"
-        renderItem={(name) => <Logo logo={byName.get(name)!} alt="" className="opacity-80" />}
-      />
-    </section>
-  );
-}
-
 /** Static grid: every logo at once, with one open slot that starts a campaign. */
 export function ClientGrid() {
   const root = useRef<HTMLElement>(null);
@@ -90,7 +70,7 @@ export function ClientGrid() {
   const { openModal } = useUIActions();
   const cell = 'flex h-28 items-center justify-center rounded-[1.1rem] px-2.5 sm:h-32';
   return (
-    <section ref={root} className="relative bg-ink py-[var(--section-y)] text-cream">
+    <section ref={root} className="relative bg-ink py-[clamp(2rem,4vw,3rem)] text-cream">
       <div className="container-x">
         <Eyebrow>{copy.label}</Eyebrow>
         <h2 className="mt-5 font-display text-d3">{copy.title}</h2>

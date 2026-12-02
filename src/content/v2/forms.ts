@@ -9,10 +9,11 @@ export const brandNeeds = [
 
 /** `?service=` on a link pre-ticks the matching need, so the enquiry arrives labelled. */
 export const serviceNeeds = {
-  campaigns: 'influencer',
+  youtube: 'influencer',
+  instagram: 'influencer',
+  meme: 'influencer',
   celebrity: 'celebrity',
-  performance: 'influencer',
-  matching: 'influencer',
+  content: 'content',
   'model-shoots': 'models',
   visit: 'content',
   exhibition: 'content',
