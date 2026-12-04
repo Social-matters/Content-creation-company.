@@ -7,7 +7,7 @@ import { mq } from '@/lib/motion';
 import { focusSectionHeading } from '@/lib/focus-section';
 import { joinSection } from '@/content/site';
 import { useSmoothScroll } from './SmoothScroll';
-import { LogoMark } from '@/components/brand/LogoMark';
+import Image from 'next/image';
 
 type Ctx = { navigate: (href: string) => void };
 const TransitionContext = createContext<Ctx>({ navigate: () => {} });
@@ -91,7 +91,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         aria-hidden
         className="pointer-events-none invisible fixed inset-0 z-[95] flex items-center justify-center bg-orange"
       >
-        <LogoMark className="h-20 w-20 text-ink" />
+        <Image src="/brand/favicon-512.png" alt="" width={512} height={512} className="size-24 sm:size-28" />
       </div>
     </TransitionContext.Provider>
   );

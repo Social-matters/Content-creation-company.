@@ -8,6 +8,7 @@ import { clientsV2 as copy } from '@/content/v2/home';
 import { useUIActions } from '@/components/providers/UIProvider';
 import { Eyebrow } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
+import { TLink } from '@/components/ui/TLink';
 import { useRevealChildren } from '@/components/ui/Reveal';
 
 /**
@@ -63,14 +64,15 @@ export function HeroClientStrip() {
   );
 }
 
-/** Static grid: every logo at once, with one open slot that starts a campaign. */
-export function ClientGrid() {
+/** Static grid: every logo at once, with one open slot that starts a campaign (modal, or `slotHref` when given). */
+export function ClientGrid({ slotHref, spacious }: { slotHref?: string; spacious?: boolean }) {
   const root = useRef<HTMLElement>(null);
   useRevealChildren(root);
   const { openModal } = useUIActions();
   const cell = 'flex h-28 items-center justify-center rounded-[1.1rem] px-2.5 sm:h-32';
+  const slot = 'w-full flex-col gap-2 border border-dashed border-orange/60 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-orange transition-colors duration-300 hover:bg-orange hover:text-ink';
   return (
-    <section ref={root} className="relative bg-ink py-[clamp(2rem,4vw,3rem)] text-cream">
+    <section ref={root} className={cn('relative bg-ink text-cream', spacious ? 'py-[var(--section-y)]' : 'py-[clamp(2rem,4vw,3rem)]')}>
       <div className="container-x">
         <Eyebrow>{copy.label}</Eyebrow>
         <h2 className="mt-5 font-display text-d3">{copy.title}</h2>
@@ -83,14 +85,17 @@ export function ClientGrid() {
             </li>
           ))}
           <li data-reveal>
-            <button
-              type="button"
-              onClick={() => copy.openSlot.modal && openModal(copy.openSlot.modal)}
-              className={cn(cell, 'w-full flex-col gap-2 border border-dashed border-orange/60 font-mono text-[0.68rem] uppercase tracking-[0.1em] text-orange transition-colors duration-300 hover:bg-orange hover:text-ink')}
-            >
-              <Icon name="plus" size={18} />
-              {copy.openSlot.label}
-            </button>
+            {slotHref ? (
+              <TLink href={slotHref} className={cn(cell, slot)}>
+                <Icon name="plus" size={18} />
+                {copy.openSlot.label}
+              </TLink>
+            ) : (
+              <button type="button" onClick={() => copy.openSlot.modal && openModal(copy.openSlot.modal)} className={cn(cell, slot)}>
+                <Icon name="plus" size={18} />
+                {copy.openSlot.label}
+              </button>
+            )}
           </li>
         </ul>
       </div>

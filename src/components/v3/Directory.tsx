@@ -98,7 +98,7 @@ export function Directory() {
       <Suspense fallback={null}>
         <FromLink onLink={onLink} />
       </Suspense>
-      <div className="relative z-20 border-b-2 border-transparent bg-cream py-4 lg:sticky lg:top-[var(--nav-h)] lg:border-black/10">
+      <div className="relative z-20 border-b-2 border-transparent bg-cream py-4 lg:sticky lg:top-[var(--nav-offset,var(--nav-h))] lg:border-black/10 lg:transition-[top] lg:duration-500 lg:ease-[cubic-bezier(.16,1,.3,1)]">
         <div className="container-x">
           <div role="search" aria-label="Filter creators" className="rounded-[1.8rem] border-2 border-black bg-white p-3 shadow-[6px_6px_0_0_#000]">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">

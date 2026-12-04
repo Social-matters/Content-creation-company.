@@ -5,6 +5,8 @@ import { CreatorsRail } from '@/components/v3/CreatorsRail';
 import { WhyV3 } from '@/components/v3/WhyV3';
 import { HowV3 } from '@/components/v3/HowV3';
 import { WorkGrid } from '@/components/v3/WorkGrid';
+import { ClientGrid } from '@/components/v2/Clients';
+import { enquireHref } from '@/content/v3/site';
 import { ContentWall } from '@/components/v3/ContentWall';
 import { TestimonialsV3 } from '@/components/v3/TestimonialsV3';
 import { FinalCtaV3 } from '@/components/v3/FinalCtaV3';
@@ -23,6 +25,7 @@ export default function HomeV3() {
       <WhyV3 />
       <HowV3 />
       <WorkGrid limit={4} />
+      <ClientGrid slotHref={enquireHref} spacious />
       <ContentWall />
       <TestimonialsV3 />
       <FinalCtaV3 />

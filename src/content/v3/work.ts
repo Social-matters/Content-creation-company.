@@ -135,7 +135,6 @@ export const workTeaser = {
   headline: ['Real briefs.', { before: 'Real ', accent: 'content.', style: 'orange' }] satisfies Headline,
   body: 'Not a logo strip: what the brand needed, who made it, what went out and what it did.',
   cta: { label: 'See all work', href: '/v3/our-work', track: 'case_study_view' } satisfies Cta,
-  logosTitle: "Brands we've worked with", // CONFIRM: each brand's permission to show its logo
 } as const;
 
 export const wall = {

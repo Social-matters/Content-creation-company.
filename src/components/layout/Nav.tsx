@@ -35,10 +35,15 @@ export function Nav({ nav = liveNav }: { nav?: NavContent }) {
           const hide = self.direction === 1 && y > 260;
           if (hide === hidden) return;
           hidden = hide;
+          // Sticky bars below the nav (e.g. the v3 directory filters) follow it up and down.
+          document.documentElement.style.setProperty('--nav-offset', hide ? '0px' : 'var(--nav-h)');
           gsap.to(el, { yPercent: hide ? -150 : 0, duration: hide ? 0.45 : 0.8, ease: hide ? 'power3.in' : 'expo.out', overwrite: true });
         },
       });
-      return () => st.kill();
+      return () => {
+        st.kill();
+        document.documentElement.style.removeProperty('--nav-offset');
+      };
     },
     { scope: bar },
   );
