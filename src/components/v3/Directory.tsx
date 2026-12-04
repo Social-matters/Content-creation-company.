@@ -98,14 +98,18 @@ export function Directory() {
       <Suspense fallback={null}>
         <FromLink onLink={onLink} />
       </Suspense>
-      <div className="container-x">
-        <div role="search" aria-label="Filter creators" className="relative z-20 -mx-3 rounded-[1.8rem] lg:sticky lg:top-[calc(var(--nav-h)+0.5rem)] border-2 border-black bg-cream/95 p-3 shadow-[6px_6px_0_0_#000]">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-            {(Object.keys(EMPTY) as Key[]).map((k) => (
-              <Filter key={k} name={k} value={f[k]} onChange={(v) => setF((prev) => ({ ...prev, [k]: v }))} />
-            ))}
+      <div className="relative z-20 border-b-2 border-transparent bg-cream py-4 lg:sticky lg:top-[var(--nav-h)] lg:border-black/10">
+        <div className="container-x">
+          <div role="search" aria-label="Filter creators" className="rounded-[1.8rem] border-2 border-black bg-white p-3 shadow-[6px_6px_0_0_#000]">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {(Object.keys(EMPTY) as Key[]).map((k) => (
+                <Filter key={k} name={k} value={f[k]} onChange={(v) => setF((prev) => ({ ...prev, [k]: v }))} />
+              ))}
+            </div>
           </div>
         </div>
+      </div>
+      <div className="container-x">
 
         <div className="mt-8 flex items-center justify-between gap-4">
           <p aria-live="polite" className="font-mono text-[0.78rem] uppercase tracking-[0.1em] text-ink/70">

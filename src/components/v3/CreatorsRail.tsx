@@ -32,7 +32,7 @@ export function CreatorsRail() {
         gsap.to(tr.firstElementChild, {
           x: () => -distance(),
           ease: 'none',
-          scrollTrigger: { trigger: el, pin: true, start: 'top top', end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: el, pin: true, start: () => (el.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'), end: () => `+=${distance()}`, scrub: 1, invalidateOnRefresh: true },
         });
       });
       return () => mm.revert();
@@ -43,7 +43,7 @@ export function CreatorsRail() {
   return (
     <section ref={root} className="relative isolate bg-ink text-ink">
       <Sheet tone="cream" />
-      <div ref={pin} className="relative flex flex-col justify-center overflow-hidden py-[var(--section-y)] lg:h-svh lg:min-h-[44rem] lg:py-[calc(var(--nav-h)+1rem)]">
+      <div ref={pin} className="relative flex flex-col justify-center overflow-hidden py-[var(--section-y)] lg:min-h-svh lg:pb-[clamp(4rem,8vh,6rem)] lg:pt-[calc(var(--nav-h)+clamp(2.5rem,6vh,4rem))]">
         <div className="container-x flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionIntro label={content.label} headline={content.headline} body={content.body} size="d3" className="max-w-3xl" />
           <div className="flex shrink-0 flex-wrap gap-3">
@@ -55,8 +55,8 @@ export function CreatorsRail() {
         <div ref={track} className="mt-12 overflow-x-auto overscroll-x-contain [scrollbar-width:none] lg:mt-14 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           <ul className="flex w-max snap-x snap-mandatory gap-4 px-[var(--gutter)] sm:gap-5 lg:snap-none">
             {PREVIEW.map((c) => (
-              <li key={c.slug} className="w-[min(72vw,17rem)] shrink-0 snap-start lg:w-[clamp(15rem,19vw,19rem)]">
-                <CreatorCard creator={c} tone="light" sizes="(min-width: 1024px) 19vw, 72vw" />
+              <li key={c.slug} className="w-[min(72vw,17rem)] shrink-0 snap-start lg:w-[clamp(14rem,17vw,18rem)]">
+                <CreatorCard creator={c} tone="light" sizes="(min-width: 1024px) 17vw, 72vw" />
               </li>
             ))}
           </ul>
