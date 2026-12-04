@@ -6,10 +6,11 @@ import { Preloader } from '@/components/layout/Preloader';
 import { Nav } from '@/components/layout/Nav';
 import { Footer } from '@/components/layout/Footer';
 import { LazyChrome } from '@/components/layout/LazyChrome';
-import { nav } from '@/content/site';
+import { footer as liveFooter, nav as liveNav } from '@/content/site';
+import type { FooterContent, NavContent } from '@/content/types';
 
-/** Providers + chrome shared by every marketing route and the 404 page. */
-export function MarketingShell({ children }: { children: ReactNode }) {
+/** Providers + chrome shared by every marketing route and the 404 page. v3 passes its own nav and footer. */
+export function MarketingShell({ children, nav = liveNav, footer = liveFooter }: { children: ReactNode; nav?: NavContent; footer?: FooterContent }) {
   return (
     <UIProvider>
       <SmoothScrollProvider>
@@ -21,11 +22,11 @@ export function MarketingShell({ children }: { children: ReactNode }) {
             {nav.skip}
           </a>
           <Preloader />
-          <Nav />
+          <Nav nav={nav} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <Footer />
+          <Footer footer={footer} />
           <LazyChrome />
         </PageTransitionProvider>
       </SmoothScrollProvider>

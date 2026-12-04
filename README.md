@@ -71,6 +71,10 @@ The site started with two designs. On 2026-11-28 the original (v1) was removed a
 at `/v2`, became the site. Old `/v2/*` links redirect (see `next.config.ts`). Names containing `v2` are the live
 code. v1 can be recovered from git history.
 
+## v3 (redesign preview at `/v3`)
+
+A second version of the site, built from the December 2026 redesign brief (`docs/v3-brief.md`), runs at `/v3` next to the live site and is `noindex`. Pages are in `src/app/(v3)/v3/`, sections in `src/components/v3/`, copy in `src/content/v3/`. It shares the shell, motion, media manifest and form pipeline; its own nav and footer are passed to `MarketingShell`. Two extra form kinds (`campaign-enquiry`, `creator-application`) are covered by `pnpm test:forms`. To make v3 the site, move its routes up to `/`, retire the old pages, and remove the `robots` block in its layout.
+
 ## Swapping content
 
 - **Copy:** every visible string lives in `src/content/` (`v2/home.ts`, `v2/pages.ts`, `v2/forms.ts`, `pages.ts`, `site.ts`,

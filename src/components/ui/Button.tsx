@@ -73,7 +73,7 @@ export function Button({ cta, variant = 'primary', icon = 'arrow', className, ma
   let el: ReactNode;
   if (cta.href && !cta.modal && type !== 'submit') {
     el = (
-      <TLink href={cta.href} className={cls} data-cursor="hide" onClick={() => onClick?.()}>
+      <TLink href={cta.href} className={cls} data-cursor="hide" data-track={cta.track} onClick={() => onClick?.()}>
         {inner}
       </TLink>
     );
@@ -84,6 +84,7 @@ export function Button({ cta, variant = 'primary', icon = 'arrow', className, ma
         disabled={disabled}
         className={cls}
         data-cursor="hide"
+        data-track={cta.track}
         onClick={() => {
           onClick?.();
           if (cta.modal) openModal(cta.modal);

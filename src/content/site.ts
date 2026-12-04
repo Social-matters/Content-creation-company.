@@ -1,4 +1,4 @@
-import type { Cta, LinkItem } from './types';
+import type { Cta, FooterContent, LinkItem, NavContent } from './types';
 
 export const site = {
   name: 'Content Creation Company',
@@ -21,6 +21,7 @@ export const messageHref = '/contact?apply=message#join-the-network';
 
 /** One brand-facing nav. Influencers join through the footer and the band on the home page. */
 export const nav = {
+  home: '/',
   links: [
     { label: 'Influencers', href: '/#influencers' },
     { label: 'Celebrities', href: '/celebrities' },
@@ -31,7 +32,7 @@ export const nav = {
   menu: 'Menu',
   close: 'Close',
   skip: 'Skip to content',
-} as const;
+} as const satisfies NavContent;
 
 export const joinNetwork = { label: 'Join our influencer network', modal: 'creator' } satisfies Cta;
 
@@ -46,6 +47,7 @@ export const socials = [
 export type SocialIcon = (typeof socials)[number]['icon'];
 
 export const footer = {
+  home: '/',
   tagline: 'Influencer campaigns, celebrity tie-ups and model shoots, run end to end. One platform, one outcome.',
   columns: [
     {
@@ -81,8 +83,9 @@ export const footer = {
     { label: 'Terms', href: '/terms' },
   ] satisfies LinkItem[],
   copyright: "© 2026 Content Creation Company.", // update yearly (literal avoids server/client year mismatch)
+  credit: site.credit,
   wordmark: 'CCC.',
-} as const;
+} as const satisfies FooterContent;
 
 export const entrance = {
   label: 'Content Creation Company',

@@ -129,7 +129,7 @@ export function ChipGroupField({
 }
 
 /** Required consent line under every lead form. The policy opens in a new tab so typed details survive. */
-export const ConsentField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { error?: string; className?: string }>(function ConsentField({ error, className, ...props }, ref) {
+export const ConsentField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement> & { error?: string; className?: string; /** Replaces the default wording around the policy link. */ wording?: { before: string; after: string } }>(function ConsentField({ error, className, wording, ...props }, ref) {
   const id = useId();
   const errId = `${id}-err`;
   const href = formCopy.consent.href;
@@ -138,11 +138,11 @@ export const ConsentField = forwardRef<HTMLInputElement, InputHTMLAttributes<HTM
       <div className="flex items-start gap-3">
         <input ref={ref} id={id} type="checkbox" required aria-invalid={!!error} aria-describedby={error ? errId : undefined} className="mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-[5px] border-2 border-black bg-white bg-center bg-no-repeat checked:bg-orange checked:bg-[url(/brand/tick.svg)] aria-[invalid=true]:border-[#c2410c]" {...props} />
         <label htmlFor={id} className="cursor-pointer text-sm leading-snug text-ink/80">
-          {formCopy.consent.before}{' '}
+          {(wording ?? formCopy.consent).before}{' '}
           <a href={href} target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-2 hover:text-orange-text">
             {formCopy.consent.link}
           </a>
-          {formCopy.consent.after}
+          {(wording ?? formCopy.consent).after}
         </label>
       </div>
       {error && (

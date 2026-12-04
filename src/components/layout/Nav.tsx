@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { cn } from '@/lib/cn';
-import { nav } from '@/content/site';
+import { nav as liveNav } from '@/content/site';
+import type { NavContent } from '@/content/types';
 import { useUI } from '@/components/providers/UIProvider';
 import { Logo } from '@/components/brand/Logo';
 import { TLink } from '@/components/ui/TLink';
@@ -11,9 +12,10 @@ import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { MobileMenu } from './MobileMenu';
 
-/** Pill nav: one set of brand-facing links and one button. */
-export function Nav() {
-  const { links, cta } = nav;
+/** Pill nav: links in the pill, one or two buttons on the right. Two buttons move the pill to xl and up. */
+export function Nav({ nav = liveNav }: { nav?: NavContent }) {
+  const { links, cta, secondary } = nav;
+  const wide = Boolean(secondary);
   const { entranceDone } = useUI();
   const [menuOpen, setMenuOpen] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -61,20 +63,25 @@ export function Nav() {
         />
         <div className="container-x flex h-[var(--nav-h)] items-center gap-3">
           <div className="flex flex-1 items-center">
-            <TLink href="/" aria-label="Content Creation Company, home" data-nav-item className="shrink-0">
+            <TLink href={nav.home} aria-label="Content Creation Company, home" data-nav-item className="shrink-0">
               <Logo className="h-9 w-auto sm:h-10" priority />
             </TLink>
           </div>
 
-          <nav aria-label="Primary" data-nav-item className="hidden items-center rounded-full border border-cream/15 bg-ink/45 p-1 lg:flex">
+          <nav aria-label="Primary" data-nav-item className={cn('hidden items-center rounded-full border border-cream/15 bg-ink/45 p-1', wide ? 'xl:flex' : 'lg:flex')}>
             {links.map((l) => (
-              <TLink key={l.href} href={l.href} className="rounded-full px-4 py-1.5 text-[0.92rem] font-medium text-cream/80 transition-colors hover:bg-cream/10 hover:text-cream">
+              <TLink key={l.href} href={l.href} className={cn('rounded-full py-1.5 text-[0.92rem] font-medium text-cream/80 transition-colors hover:bg-cream/10 hover:text-cream', wide ? 'px-3.5' : 'px-4')}>
                 {l.label}
               </TLink>
             ))}
           </nav>
 
           <div className="flex flex-1 items-center justify-end gap-2 sm:gap-4">
+            {secondary && (
+              <div data-nav-item className="hidden md:block">
+                <Button cta={secondary} variant="outline-dark" className="py-1.5 pl-5 text-[0.72rem]" />
+              </div>
+            )}
             <div data-nav-item className="hidden sm:block">
               <Button cta={cta} className="py-1.5 pl-5 text-[0.72rem]" />
             </div>
@@ -84,7 +91,7 @@ export function Nav() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="grid size-11 place-items-center rounded-full border border-cream/20 bg-ink/45 lg:hidden"
+              className={cn('grid size-11 place-items-center rounded-full border border-cream/20 bg-ink/45', wide ? 'xl:hidden' : 'lg:hidden')}
             >
               <Icon name="menu" size={20} />
               <span className="sr-only">{nav.menu}</span>
@@ -92,7 +99,7 @@ export function Nav() {
           </div>
         </div>
       </header>
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={links} cta={cta} />
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} links={links} cta={cta} secondary={secondary} nav={nav} />
     </>
   );
 }

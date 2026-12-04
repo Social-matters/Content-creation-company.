@@ -36,9 +36,9 @@ type EnquiryKind = 'celebrity' | 'model-shoot';
 const ENQUIRY = { celebrity: { schema: celebritySchema, need: 'celebrity' }, 'model-shoot': { schema: modelShootSchema, need: 'models' } } as const;
 
 /** Every form shares one resolver type; the schema that actually runs is picked by `kind`. */
-const resolve = <T extends FieldValues>(schema: object) => zodResolver(schema as never) as unknown as Resolver<T>;
+export const resolve = <T extends FieldValues>(schema: object) => zodResolver(schema as never) as unknown as Resolver<T>;
 
-function useSubmit<T extends FieldValues>(setError: UseFormSetError<T>) {
+export function useSubmit<T extends FieldValues>(setError: UseFormSetError<T>) {
   const [done, setDone] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -58,7 +58,7 @@ function useSubmit<T extends FieldValues>(setError: UseFormSetError<T>) {
   return { done, failure, pending, submit };
 }
 
-function Shell({ titleId, eyebrow, title, intro, done, success, children }: { titleId: string; eyebrow: string; title: string; intro: string; done: boolean; success: ReactNode; children: ReactNode }) {
+export function Shell({ titleId, eyebrow, title, intro, done, success, children }: { titleId: string; eyebrow: string; title: string; intro: string; done: boolean; success: ReactNode; children: ReactNode }) {
   return (
     <AnimatePresence mode="wait" initial={false}>
       {done ? (
@@ -79,7 +79,7 @@ function Shell({ titleId, eyebrow, title, intro, done, success, children }: { ti
   );
 }
 
-function SubmitRow({ pending, failure, label, icon = 'send', consent }: { pending: boolean; failure: string | null; label: string; icon?: IconName; consent: ReactNode }) {
+export function SubmitRow({ pending, failure, label, icon = 'send', consent }: { pending: boolean; failure: string | null; label: string; icon?: IconName; consent: ReactNode }) {
   return (
     <div className="mt-3 flex flex-col gap-5 sm:col-span-2">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">

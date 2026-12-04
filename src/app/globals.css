@@ -212,3 +212,24 @@ html.is-loading {
     animation: none;
   }
 }
+
+/* ---------- v3 ---------- */
+/* Hero collage: each column holds two identical stacks and travels exactly one stack. Compositor only. */
+@keyframes v3-col {
+  to { transform: translate3d(0, -50%, 0); }
+}
+.v3-col {
+  animation: v3-col var(--col-dur, 60s) linear infinite;
+}
+.v3-col[data-dir='down'] {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-col {
+    animation: none;
+  }
+}
+/* FAQ answer: a short rise when a <details> opens (transform and opacity only). */
+@keyframes faq-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}

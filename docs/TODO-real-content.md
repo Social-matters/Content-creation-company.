@@ -95,3 +95,15 @@ Nothing in the supplied folder was ignored (17 PNG files, nothing else).
 | All 17 | Supplied as white art on a solid grey box, not transparent. The script removes the box; a colour or SVG original would allow use on light sections |
 | `TONI-and-GUY.png` | Names two outlets (Hitec-City & Himayatnagar): confirm that is the intended lock-up |
 
+
+## v3 (`/v3`, the redesign brief)
+Everything here is in `src/content/v3/`. `pnpm check:content` lists each marker.
+- [ ] **Creator directory**: 12 sample profiles on stock footage, invented first names (`creators.ts` → `creators`). Replace with approved creators who agreed to a public profile; follower figures only if verified, with the date checked.
+- [ ] **Case studies**: 4 sample templates with no brand, counts or results (`work.ts` → `caseStudies`). Need: brand (with permission), objective, execution, deliverables, content with usage rights, verified results with period and source.
+- [ ] **Content wall**: stock clips standing in for real reels, UGC, shoots and visits (`work.ts` → `contentWall`).
+- [ ] **FAQ answers** for brands and creators (`brands.ts` → `faq`, `creators.ts` → `forCreators.faq`), including "no minimum follower count" and "free to join".
+- [ ] **"We reply within 24 hours"** on the brand page (`brands.ts` → `enquire.next`).
+- [ ] **Company story and Social Matters wording** (`company.ts` → `aboutV3.story`, `aboutV3.backer`), and the footer credit "An initiative by Social Matters" (`site.ts` → `footerV3.credit`; the live site says "An Initiation by Social Matters").
+- [ ] **Insights articles**: three guides written for launch (`insights.ts`); CCC to review and approve.
+- [ ] **Client logo strip** reused from the live site: confirm permission per brand.
+- [ ] **Not yet available from CCC:** team profiles, WhatsApp number, official social links, creator participation terms, data retention approach.

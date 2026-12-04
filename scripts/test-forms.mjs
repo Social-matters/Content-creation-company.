@@ -238,6 +238,79 @@ try {
     await ctx.close();
   }
 
+  // ---------- 7. v3 campaign enquiry (opened from a creator profile) ----------
+  {
+    const { ctx, page } = await visit(app, '/v3/for-brands?creator=divya-ugc');
+    const form = page.locator('#enquire form');
+    await form.waitFor({ state: 'attached', timeout: 15000 });
+    await form.evaluate((el) => el.scrollIntoView());
+    await form.waitFor({ state: 'visible', timeout: 15000 });
+    check('v3 enquiry: creator link pre-ticks the service', await form.getByRole('checkbox', { name: 'Influencer campaign' }).isChecked());
+    await text(form, 'Brand / company', NASTY_BRAND);
+    await text(form, 'Contact person', 'Asha <i>Rao</i>');
+    await text(form, 'Business email', 'Asha@Example.COM');
+    await text(form, 'Phone', '98765 43210');
+    await text(form, 'Website or social profile', 'brewco.in');
+    await pick(form, 'Industry', 'food-beverage');
+    await chip(form, 'UGC');
+    await pick(form, 'Campaign objective', 'launch');
+    await text(form, 'Short brief', `${ATTACK}\nEmail: forged@evil.test`);
+    await text(form, 'Target city / cities', 'Hyderabad');
+    await text(form, 'Target audience', 'Coffee drinkers 22-35');
+    await pick(form, 'Indicative budget', '50k-2l');
+    await pick(form, 'Campaign start', 'month');
+    const m = await submitAndCapture(page, form, /send the brief/i, {
+      name: 'v3 enquiry',
+      subject: `[CCC] New campaign enquiry: ${CLEAN_BRAND} (Influencer campaign, UGC)`,
+      replyTo: 'asha@example.com',
+      includes: ['Name: Asha <i>Rao</i>', 'Website / social: brewco.in', 'Industry: Food & Beverage', 'Services: Influencer campaign, UGC', 'Objective: Product or store launch', 'Target cities: Hyderabad', 'Target audience: Coffee drinkers 22-35', 'Budget: ₹50K – ₹2L', 'Came from: Creator: Divya R.', 'Form: Campaign enquiry (v3)', ATTACK],
+      page: '/v3/for-brands',
+      sample: 'v3-campaign-enquiry',
+    });
+    check('v3 enquiry: attack text arrives escaped', Boolean(m?.html.includes(ATTACK_ESCAPED)));
+    check('v3 enquiry: blank optional field left out', Boolean(m && !m.text.includes('Other requirements:')));
+    await ctx.close();
+  }
+
+  // ---------- 8. v3 creator application (three steps) ----------
+  {
+    const { ctx, page } = await visit(app, '/v3/for-creators');
+    const form = page.locator('#apply form');
+    await form.waitFor({ state: 'attached', timeout: 15000 });
+    await form.evaluate((el) => el.scrollIntoView());
+    await form.waitFor({ state: 'visible', timeout: 15000 });
+    await form.getByRole('button', { name: 'Next' }).click();
+    check('v3 application: step 1 validates before moving on', await form.getByText('Enter your name').isVisible().catch(() => false));
+    await text(form, 'Full name', 'Rohan Mehta');
+    await form.getByRole('textbox', { name: 'Email' }).fill('rohan@example.com'); // "Email" is also a contact-method option
+    await text(form, 'Phone', '9876543210');
+    await text(form, 'City', 'Hyderabad');
+    await chip(form, 'WhatsApp');
+    await form.getByRole('button', { name: 'Next' }).click();
+    await form.getByLabel('Instagram (handle or URL)', { exact: true }).waitFor();
+    await pick(form, 'Primary category', 'lifestyle');
+    await pick(form, 'Follower range', 'micro');
+    await form.getByRole('button', { name: 'Next' }).click();
+    check('v3 application: asks for at least one profile link', await form.getByText('Add at least one profile').isVisible({ timeout: 3000 }).catch(() => false));
+    await text(form, 'Instagram (handle or URL)', 'https://instagram.com/rohan.test/');
+    await form.getByRole('button', { name: 'Next' }).click();
+    await form.getByLabel('Short bio', { exact: true }).waitFor();
+    await chip(form, 'UGC creator');
+    await text(form, 'Short bio', 'Food and lifestyle reels from Hyderabad.');
+    await chip(form, 'Hindi');
+    await chip(form, 'English');
+    await chip(form, 'Paid campaigns');
+    await submitAndCapture(page, form, /submit application/i, {
+      name: 'v3 application',
+      subject: '[CCC] New creator application: Rohan Mehta, UGC creator, Hyderabad',
+      replyTo: 'rohan@example.com',
+      includes: ['Creator type: UGC creator', 'Contact by: WhatsApp', 'Instagram: @rohan.test', 'Primary category: Lifestyle', 'Followers: Micro · 10K–100K', 'Languages: Hindi, English', 'Open to: Paid campaigns', 'Form: Creator application (v3)'],
+      page: '/v3/for-creators',
+      sample: 'v3-creator-application',
+    });
+    await ctx.close();
+  }
+
   // ---------- Modal path ----------
   {
     const { ctx, page } = await visit(app, '/');

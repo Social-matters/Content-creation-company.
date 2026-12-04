@@ -7,6 +7,8 @@
 import { followerTiers } from '@/content/forms';
 import { brandNeeds, budgets, talentTypes, timelines } from '@/content/v2/forms';
 import { site } from '@/content/site';
+import { collabPreferences, contactMethods, objectives, serviceOptions } from '@/content/v3/forms';
+import { creatorCategories, creatorTypes, industries, languages } from '@/content/v3/taxonomy';
 import { UTM_KEYS } from '@/lib/lead-context';
 import type { StoredLead } from '@/lib/leads';
 import { LOGO_PNG_BASE64 } from './logo';
@@ -33,6 +35,8 @@ const FORM_NAMES: Record<StoredLead['kind'], string> = {
   creator: 'Influencer / creator application',
   contact: 'Contact form',
   'early-access': 'Early-access signup',
+  'campaign-enquiry': 'Campaign enquiry (v3)',
+  'creator-application': 'Creator application (v3)',
 };
 
 const TITLES: Record<StoredLead['kind'], string> = {
@@ -42,6 +46,8 @@ const TITLES: Record<StoredLead['kind'], string> = {
   creator: 'New influencer application',
   contact: 'New contact message',
   'early-access': 'New early-access signup',
+  'campaign-enquiry': 'New campaign enquiry',
+  'creator-application': 'New creator application',
 };
 
 function leadSubject(lead: StoredLead): string {
@@ -58,17 +64,33 @@ function leadSubject(lead: StoredLead): string {
       return `[CCC] New contact message: ${subjectPart(lead.name)}`;
     case 'early-access':
       return `[CCC] New early-access signup: ${subjectPart(lead.email, 160)}`;
+    case 'campaign-enquiry':
+      return `[CCC] New campaign enquiry: ${subjectPart(lead.brand)} (${lead.services.map((s) => labelOf(serviceOptions, s)).join(', ')})`;
+    case 'creator-application':
+      return `[CCC] New creator application: ${subjectPart(lead.name)}, ${labelOf(creatorTypes, lead.creatorType)}, ${subjectPart(lead.city, 40)}`;
   }
 }
 
 /** Field order and labels. Every submitted field has an entry; absent ones are skipped. */
+const list = (options: readonly { value: string; label: string }[]) => (v: string[]) => v.map((x) => labelOf(options, x)).join(', ');
+
 const FIELDS: [key: string, label: string, show?: (value: never) => string][] = [
   ['type', 'I am a', (v: string) => labelOf(talentTypes, v)],
+  ['creatorType', 'Creator type', (v: string) => labelOf(creatorTypes, v)],
   ['name', 'Name'],
   ['brand', 'Brand'],
   ['email', 'Email'],
   ['phone', 'Phone', (v: string) => `+91 ${v}`],
+  ['contactMethod', 'Contact by', (v: string) => labelOf(contactMethods, v)],
+  ['link', 'Website / social'],
+  ['industry', 'Industry', (v: string) => labelOf(industries, v)],
+  ['services', 'Services', list(serviceOptions)],
+  ['objective', 'Objective', (v: string) => labelOf(objectives, v)],
   ['instagram', 'Instagram', (v: string) => `@${v}`],
+  ['youtube', 'YouTube'],
+  ['otherLinks', 'Other links'],
+  ['portfolio', 'Portfolio'],
+  ['primaryCategory', 'Primary category', (v: string) => labelOf(creatorCategories, v)],
   ['needs', 'Needs', (v: string[]) => v.map((n) => labelOf(brandNeeds, n)).join(', ')],
   ['budget', 'Budget', (v: string) => labelOf(budgets, v)],
   ['timeline', 'Timeline', (v: string) => labelOf(timelines, v)],
@@ -78,11 +100,19 @@ const FIELDS: [key: string, label: string, show?: (value: never) => string][] = 
   ['basePrice', 'Base price (internal)', (v: string) => rupees(v)],
   ['priceUnit', 'Rate unit (internal)'],
   ['city', 'City'],
-  ['languages', 'Languages'],
+  ['cities', 'Target cities'],
+  ['audience', 'Target audience'],
+  ['languages', 'Languages', (v: string | string[]) => (Array.isArray(v) ? list(languages)(v) : v)],
+  ['preferences', 'Open to', (v: string[]) => (v.length ? list(collabPreferences)(v) : 'Not specified')],
   ['description', 'About'],
   ['message', 'Message'],
+  ['requirements', 'Other requirements'],
+  ['reference', 'Came from'],
   ['consent', 'Privacy consent', (v: boolean) => (v ? 'Accepted the Privacy Policy' : 'Not accepted')],
 ];
+
+/** v3 fields. Appended after the original sheet columns (see leadColumns). */
+const ADDED_COLUMNS = ['Creator type', 'Contact by', 'Website / social', 'Industry', 'Services', 'Objective', 'YouTube', 'Other links', 'Portfolio', 'Primary category', 'Target cities', 'Target audience', 'Open to', 'Other requirements', 'Came from'];
 
 type Row = [label: string, value: string];
 
@@ -141,7 +171,8 @@ const textRows = (rows: Row[]) => rows.map(([label, value]) => `${label}: ${valu
 /** The same fields as the email, as a fixed set of columns (blank where a form doesn't ask). */
 export function leadColumns(lead: StoredLead): Row[] {
   const values = new Map<string, string>([...metaRows(lead), ...fieldRows(lead)]);
-  const names = ['Submitted', 'Form', ...FIELDS.map(([, label]) => label), 'Page', ...UTM_KEYS, 'Reference'];
+  // Columns added after the sheet went live go last, so an existing sheet's columns never shift.
+  const names = ['Submitted', 'Form', ...FIELDS.map(([, label]) => label).filter((l) => !ADDED_COLUMNS.includes(l)), 'Page', ...UTM_KEYS, 'Reference', ...ADDED_COLUMNS];
   return names.map((name) => [name, values.get(name) ?? '']);
 }
 

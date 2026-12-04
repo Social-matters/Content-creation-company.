@@ -6,6 +6,8 @@ import { z } from 'zod';
 import { UTM_KEYS } from '@/lib/lead-context';
 import { categories, followerTiers, formCopy } from '@/content/forms';
 import { brandNeeds, budgets, priceUnits, talentTypes, timelines } from '@/content/v2/forms';
+import { applicationForm, collabPreferences, contactMethods, objectives, serviceOptions } from '@/content/v3/forms';
+import { creatorCategories, creatorTypes, industries, languages } from '@/content/v3/taxonomy';
 
 const phone = z
   .string()
@@ -89,7 +91,72 @@ export const contactSchema = z.object({
 
 export const earlyAccessSchema = z.object({ kind: z.literal('early-access'), email, ...always });
 
-export const leadSchema = z.discriminatedUnion('kind', [brandSchema, celebritySchema, modelShootSchema, creatorSchema, contactSchema, earlyAccessSchema]);
+/** Optional free text: blank becomes undefined so it is left out of the email. */
+const optionalText = (max: number) => z.string().trim().max(max).optional().transform((v) => v || undefined);
+/** Optional link. Accepts "brand.in" as well as "https://brand.in". */
+const optionalUrl = (message: string) =>
+  z
+    .string()
+    .trim()
+    .max(300)
+    .optional()
+    .transform((v) => v || undefined)
+    .pipe(z.string().regex(/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i, message).optional());
+const handle = z
+  .string()
+  .trim()
+  .max(120)
+  .optional()
+  .transform((v) => v?.replace(/^@/, '').replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '') || undefined)
+  .pipe(z.string().regex(/^[A-Za-z0-9._]{1,30}$/, 'Enter a valid Instagram handle or profile URL').optional());
+const youtube = optionalUrl('Enter a YouTube channel URL').pipe(z.string().regex(/youtu\.?be/i, 'Enter a YouTube channel URL').optional());
+
+/** v3 brand enquiry (/v3/for-brands). */
+export const campaignEnquirySchema = z.object({
+  kind: z.literal('campaign-enquiry'),
+  brand: z.string().trim().min(2, 'Enter your brand or company name').max(80),
+  name,
+  email,
+  phone,
+  link: z.string().trim().min(4, 'Add your website or a social profile').max(300),
+  industry: z.enum(values(industries), 'Pick an industry'),
+  services: z.preprocess(asArray, z.array(z.enum(values(serviceOptions))).min(1, 'Pick at least one')),
+  objective: z.enum(values(objectives), 'Pick an objective'),
+  description: z.string().trim().min(10, 'A line or two helps us prepare').max(1500),
+  cities: z.string().trim().min(2, 'Which cities should this reach?').max(160),
+  audience: z.string().trim().min(2, 'Who should see it?').max(200),
+  budget: z.enum(values(budgets), 'Pick a budget range'),
+  timeline: z.enum(values(timelines), 'Pick a timeline'),
+  requirements: optionalText(1200),
+  /** Set by the link that opened the form (a creator, a case study or a package). */
+  reference: optionalText(120),
+  ...always,
+});
+
+/** v3 creator application (/v3/for-creators): three steps, one schema. */
+export const creatorApplicationSchema = z
+  .object({
+    kind: z.literal('creator-application'),
+    name,
+    email,
+    phone,
+    city,
+    contactMethod: z.enum(values(contactMethods), 'How should we reach you?'),
+    instagram: handle,
+    youtube,
+    otherLinks: optionalText(600),
+    primaryCategory: z.enum(values(creatorCategories), 'Pick your main category'),
+    tier: z.enum(followerTiers.map((t) => t.value) as [string, ...string[]], 'Pick your follower range'),
+    creatorType: z.enum(values(creatorTypes), 'Tell us what you do'),
+    portfolio: optionalUrl('Enter a valid link'),
+    description: z.string().trim().min(10, 'A line or two helps us review you').max(1200),
+    languages: z.preprocess(asArray, z.array(z.enum(values(languages))).min(1, 'Pick at least one')),
+    preferences: z.preprocess(asArray, z.array(z.enum(values(collabPreferences)))),
+    ...always,
+  })
+  .refine((v) => v.instagram || v.youtube || v.otherLinks, { message: applicationForm.needOneLink, path: ['instagram'] });
+
+export const leadSchema = z.discriminatedUnion('kind', [brandSchema, celebritySchema, modelShootSchema, creatorSchema, contactSchema, earlyAccessSchema, campaignEnquirySchema, creatorApplicationSchema]);
 
 /** Where a submission came from. Informational only, so bad values are dropped rather than rejected. */
 export const leadContextSchema = z
@@ -106,3 +173,5 @@ export type BrandFormInput = Omit<z.input<typeof brandSchema>, 'kind'> & { kind:
 export type CreatorFormInput = z.input<typeof creatorSchema>;
 export type ContactFormInput = z.input<typeof contactSchema>;
 export type EarlyAccessFormInput = z.input<typeof earlyAccessSchema>;
+export type CampaignEnquiryInput = z.input<typeof campaignEnquirySchema>;
+export type CreatorApplicationInput = z.input<typeof creatorApplicationSchema>;

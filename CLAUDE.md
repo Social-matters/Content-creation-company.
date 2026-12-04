@@ -12,6 +12,9 @@ Quality bar: award-level. Cinematic, smooth, confident, fast. If it feels averag
 
 There is one site. The earlier original design (v1) was removed on 2026-11-28 and the influencer-led design that lived at `/v2` is now served from `/` (old `/v2/*` links redirect). Some folder, file and export names still carry `v2` (`src/content/v2/`, `src/components/v2/`, `HeroV2`, `servicesV2`): they are the live ones. Shared copy (site name, nav, footer, pages, forms, legal) is in `src/content/*.ts`; home and form copy is in `src/content/v2/`. The site is indexable.
 
+### v3 (`/v3`, built 2026-12-04)
+A second version built from the owner's redesign brief (`docs/v3-brief.md`) lives at `/v3` (`src/app/(v3)/v3/`, `src/components/v3/`, `src/content/v3/`), `noindex`. It deliberately differs from the rules below: two audiences, For Brands / For Creators entry cards, two header buttons, separate brand and creator pages, a directory, Our Work and Insights. The rules below still govern `/`. Shared pieces (shell, Nav, Footer, forms, schemas, email template) serve both: keep the live site's output unchanged when editing them. See `docs/decisions.md` #83–91.
+
 ### Positioning (influencer-led)
 - CCC is **mainly an influencer-marketing company; creator content supports it** (roughly 70/30). Show this through weight (section count, screen height, imagery, copy order), never by printing "70/30" or any ratio as a claim.
 - Influencer side first and large: influencer campaigns, celebrity and TV serial actor tie-ups, pay-on-performance, AI influencer matching. Creator-content side second and compact: model shoots, creator visit, content exhibition.

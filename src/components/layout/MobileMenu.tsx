@@ -4,19 +4,20 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { uiEase } from '@/lib/motion';
-import { nav, site, socials } from '@/content/site';
-import type { Cta, LinkItem } from '@/content/types';
+import { site, socials } from '@/content/site';
+import type { Cta, LinkItem, NavContent } from '@/content/types';
 import { useSmoothScroll } from '@/components/providers/SmoothScroll';
 import { TLink } from '@/components/ui/TLink';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { Logo } from '@/components/brand/Logo';
+import { cn } from '@/lib/cn';
 import { SocialLinks } from './SocialLinks';
 
-type Props = { open: boolean; onClose: () => void; links: readonly LinkItem[]; cta: Cta };
+type Props = { open: boolean; onClose: () => void; links: readonly LinkItem[]; cta: Cta; secondary?: Cta; nav: Pick<NavContent, 'menu' | 'close'> };
 
-/** Full-screen menu (below lg) with staggered links. Esc closes; scroll is locked while open. */
-export function MobileMenu({ open, onClose, links, cta }: Props) {
+/** Full-screen menu (below lg, or xl with two buttons) with staggered links. Esc closes; scroll is locked while open. */
+export function MobileMenu({ open, onClose, links, cta, secondary, nav }: Props) {
   const { lenis } = useSmoothScroll();
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -50,7 +51,7 @@ export function MobileMenu({ open, onClose, links, cta }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label={nav.menu}
-          className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-cream lg:hidden"
+          className={cn('fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-cream', secondary ? 'xl:hidden' : 'lg:hidden')}
           initial={{ clipPath: 'inset(0 0 100% 0)' }}
           animate={{ clipPath: 'inset(0 0 0% 0)' }}
           exit={{ clipPath: 'inset(0 0 100% 0)', transition: { duration: 0.5, ease: uiEase, delay: 0.1 } }}
@@ -88,7 +89,10 @@ export function MobileMenu({ open, onClose, links, cta }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.7, ease: uiEase }}
           >
-            <Button cta={cta} onClick={onClose} magnetic={false} className="self-start" />
+            <div className="flex flex-wrap gap-3">
+              <Button cta={cta} onClick={onClose} magnetic={false} />
+              {secondary && <Button cta={secondary} variant="outline-dark" onClick={onClose} magnetic={false} />}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-4">
               <a href={`mailto:${site.email}`} className="font-mono text-sm text-cream/70 underline-offset-4 hover:underline">
                 {site.email}
