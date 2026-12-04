@@ -18,7 +18,7 @@ export default async function CaseStudyPage({ params }: PageProps<'/v3/our-work/
   if (!item) notFound();
   return (
     <>
-      <PageHeroV2 badge={item.tags.join(' · ')} headline={[item.title]} lead={`${caseTemplate.fields.objective}: ${item.objective}`} ctas={[caseTemplate.cta.button(item.slug)]} media={item.cover} size="d2" />
+      <PageHeroV2 badge={item.tags.join(' · ')} headline={[item.title]} lead={`${caseTemplate.fields.objective}: ${item.objective}`} ctas={[caseTemplate.cta.button(item.slug)]} media={item.cover} size="d2" fit="long" />
       <CaseBody item={item} />
     </>
   );

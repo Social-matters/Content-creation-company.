@@ -41,7 +41,7 @@ export function InsightsList({ exclude }: { exclude?: string }) {
   const list = articles.filter((a) => a.slug !== exclude);
   const [first, ...rest] = list;
   return (
-    <section ref={root} className="bg-cream py-[var(--section-y)] text-ink">
+    <section ref={root} className={`bg-cream pb-[var(--section-y)] text-ink ${exclude ? 'pt-[clamp(1rem,3vw,2rem)]' : 'pt-[var(--section-y)]'}`}>
       <div className="container-x">
         {exclude && <h2 className="mb-12 font-display text-d3">{copy.more}</h2>}
         <ul className="grid gap-x-8 gap-y-14 lg:grid-cols-12">

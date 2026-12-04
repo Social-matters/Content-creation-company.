@@ -16,7 +16,7 @@ export function FinalCtaV3() {
   return (
     <section ref={root} className="relative isolate overflow-hidden bg-orange text-ink">
       <div className="container-x relative py-[var(--section-y)]">
-        <div aria-hidden className="absolute bottom-[var(--section-y)] right-[var(--gutter)] hidden size-[clamp(8rem,13vw,12rem)] md:block">
+        <div aria-hidden className="absolute bottom-[var(--section-y)] right-[var(--gutter)] hidden size-[clamp(8rem,13vw,12rem)] lg:block">
           <svg viewBox="0 0 200 200" className="size-full animate-spin [animation-duration:22s] motion-reduce:animate-none">
             <defs>
               <path id="v3-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />

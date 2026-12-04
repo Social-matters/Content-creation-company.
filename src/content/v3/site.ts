@@ -15,6 +15,7 @@ export const v3 = {
   about: '/v3/about',
   contact: '/v3/contact',
   insights: '/v3/insights',
+  services: '/v3/services',
 } as const;
 
 /** Section ids that other pages link to. */
@@ -55,6 +56,17 @@ export const footerV3 = {
         { label: 'Brand solutions', href: `${v3.brands}#${anchors.solutions}` },
         { label: 'Explore creators', href: v3.directory },
         { label: 'Our work', href: v3.work },
+      ],
+    },
+    {
+      title: 'Services',
+      links: [
+        { label: 'Influencers', href: '/v3/services/influencer-marketing' },
+        { label: 'UGC', href: '/v3/services/ugc-creator-content' },
+        { label: 'Brand shoots', href: '/v3/services/brand-shoots-production' },
+        { label: 'Celebrities', href: '/v3/services/celebrity-talent-collaborations' },
+        { label: 'Memes', href: '/v3/services/meme-community-marketing' },
+        { label: 'Activations', href: '/v3/services/creator-activations-experiences' },
       ],
     },
     {

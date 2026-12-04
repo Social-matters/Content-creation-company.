@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: PageProps<'/v3/insights/[s
   };
   return (
     <>
-      <PageHeroV2 badge={`${a.topic} · ${insightsPage.minutes(a.minutes)}`} headline={[a.title]} lead={a.dek} media={a.cover} size="d2" />
+      <PageHeroV2 badge={`${a.topic} · ${insightsPage.minutes(a.minutes)}`} headline={[a.title]} lead={a.dek} media={a.cover} size="d2" fit="long" />
       <ArticleBody article={a} />
       <InsightsList exclude={a.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />

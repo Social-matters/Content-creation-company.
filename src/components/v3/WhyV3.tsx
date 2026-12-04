@@ -16,7 +16,7 @@ export function WhyV3() {
       <div aria-hidden className="pointer-events-none absolute -right-[10%] top-[8%] -z-[5] size-[38rem] bg-[radial-gradient(closest-side,rgb(255_129_42/0.2),transparent)]" />
       <div className="container-x">
         <Eyebrow>{why.label}</Eyebrow>
-        <FlowWords as="h2" text={why.statement} className="mt-6 max-w-[16ch] font-display text-d1" />
+        <FlowWords as="h2" text={why.statement} className="mt-6 max-w-[16ch] font-display text-[clamp(2.3rem,8.6vw,3.4rem)] leading-[0.92] sm:text-d2 lg:text-d1" />
         <ol className="mt-[clamp(4rem,8vw,7rem)] grid overflow-hidden rounded-[2rem] border border-cream/12 sm:grid-cols-2">
           {why.items.map((item, i) => (
             <li key={item.n} data-reveal data-reveal-delay={(i % 2) * 0.08} className="group relative flex flex-col gap-4 border-cream/12 p-7 transition-colors duration-500 hover:bg-ink-2 max-sm:[&:not(:first-child)]:border-t sm:p-10 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(n+3)]:border-t">

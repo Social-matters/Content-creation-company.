@@ -57,6 +57,7 @@ export function CreatorCard({ creator, tone = 'dark', className, sizes = '(min-w
                 {creator.name}
               </TLink>
             </h3>
+            {creator.handle && <p className="mt-1 truncate text-[0.8rem] text-cream/80">@{creator.handle}</p>}
             <p className="mt-1.5 truncate font-mono text-[0.68rem] uppercase tracking-[0.08em] text-cream/75">
               {labelOf(creatorCategories, creator.category)} · {creator.city}
             </p>

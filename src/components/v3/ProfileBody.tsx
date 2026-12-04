@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { track } from '@/lib/track';
 import type { Creator } from '@/content/v3/creators';
 import { creators, profile } from '@/content/v3/creators';
 import { creatorCategories, creatorSizes, creatorTypes, labelOf, languages, platforms } from '@/content/v3/taxonomy';
@@ -44,6 +45,7 @@ export function ProfileFacts({ creator }: { creator: Creator }) {
 export function ProfileBody({ creator }: { creator: Creator }) {
   const root = useRef<HTMLDivElement>(null);
   useRevealChildren(root);
+  useEffect(() => track('creator_profile_view', { label: creator.slug }), [creator.slug]);
   const more = creators.filter((c) => c.slug !== creator.slug && (c.category === creator.category || c.type === creator.type)).concat(creators.filter((c) => c.slug !== creator.slug)).filter((c, i, all) => all.indexOf(c) === i).slice(0, 4);
   return (
     <div ref={root}>
@@ -62,13 +64,36 @@ export function ProfileBody({ creator }: { creator: Creator }) {
                 ))}
               </ul>
             </div>
+            <div data-reveal className="grid gap-5 border-t-2 border-black pt-6 sm:grid-cols-2 lg:grid-cols-1">
+              <div>
+                <p className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink/60">{profile.links}</p>
+                {creator.links?.length ? (
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {creator.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-black bg-white px-3 py-1 text-[0.88rem] font-semibold hover:bg-orange">
+                          {labelOf(platforms, l.platform)}
+                          <Icon name="arrowUpRight" size={13} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-sm text-ink/60">{profile.linksPending}</p>
+                )}
+              </div>
+              <div>
+                <p className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink/60">{profile.availability}</p>
+                <p className="mt-2 text-sm text-ink/70">{creator.availability ?? profile.availabilityPending}</p>
+              </div>
+            </div>
             <TLink href={profile.correction.href} className="mt-4 w-fit text-sm text-ink/60 underline decoration-orange decoration-2 underline-offset-4 hover:text-ink">
               {profile.correction.label}
             </TLink>
           </div>
           <ul className="grid grid-cols-2 gap-4">
             {creator.samples.map((m, i) => (
-              <li key={m.poster} data-reveal data-reveal-delay={i * 0.08} className={i % 2 ? 'mt-12' : undefined}>
+              <li key={m.poster} data-reveal data-reveal-delay={i * 0.08}>
                 <div className="relative aspect-[9/14] overflow-hidden rounded-[1.4rem] border-2 border-black bg-ink-2">
                   <Video media={m} sizes="(min-width: 1024px) 28vw, 45vw" className="absolute inset-0" />
                 </div>
@@ -81,7 +106,7 @@ export function ProfileBody({ creator }: { creator: Creator }) {
       <section className="bg-ink py-[var(--section-y)] text-cream">
         <div className="container-x">
           <div className="flex items-end justify-between gap-6">
-            <h2 className="font-display text-d3">{profile.back}</h2>
+            <h2 className="font-display text-d3">{profile.more}</h2>
             <TLink href={v3.directory} className="group flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-orange">
               {profile.back}
               <Icon name="arrow" size={15} className="transition-transform group-hover:translate-x-1" />

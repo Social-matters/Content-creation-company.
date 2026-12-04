@@ -26,6 +26,12 @@ export type Creator = {
   media: MediaSlot;
   samples: MediaSlot[];
   collabs: string[];
+  /** Public handle, shown once the creator approves it. */
+  handle?: string;
+  /** Public profile links, shown once the creator approves them. */
+  links?: { platform: V<typeof platforms>; href: string }[];
+  /** Availability, only when the creator has confirmed it. */
+  availability?: string;
 };
 
 const m = assets.mosaic;
@@ -68,6 +74,7 @@ export const directory = {
 /** The /v3/creators/[slug] profile template. */
 export const profile = {
   back: 'All creators',
+  more: 'More creators',
   about: 'About',
   location: 'Based in',
   languages: 'Creates in',
@@ -77,6 +84,10 @@ export const profile = {
   type: 'Creator type',
   category: 'Category',
   samples: 'Selected work',
+  links: 'Social profiles',
+  linksPending: 'Links appear here once the creator approves their public profile.',
+  availability: 'Availability',
+  availabilityPending: 'Confirmed with the creator when you enquire.',
   collabs: 'Open to',
   request: (name: string) => ({ label: `Request ${name}`, track: 'request_collaboration_click' }),
   requestNote: 'We confirm availability, scope and rates with the creator, then come back to you.',
@@ -118,6 +129,15 @@ export const forCreators = {
       { n: '02', title: 'Review', body: 'Our team checks your profile, content and details. If we need more, we ask.' },
       { n: '03', title: 'Approved', body: 'Accepted creators join the network, and the directory if they want a public profile.' },
       { n: '04', title: 'Collaborate', body: 'When a brief fits you, we get in touch with the brief, deliverables and timeline.' },
+    ],
+    statusesLabel: 'What your application status means',
+    statuses: [
+      { name: 'New application', meaning: 'Received; not yet reviewed.' },
+      { name: 'Under review', meaning: 'The team is checking your profile and details.' },
+      { name: 'More information required', meaning: 'We need a clarification or extra links. We will email you.' },
+      { name: 'Approved', meaning: 'You are in the network.' },
+      { name: 'Not selected', meaning: 'Not accepted at this time. You can apply again later.' },
+      { name: 'Inactive', meaning: 'Not available right now, or the profile needs a refresh.' },
     ],
     note: {
       title: 'Straight talk',

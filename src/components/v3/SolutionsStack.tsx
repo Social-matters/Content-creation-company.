@@ -5,7 +5,8 @@ import { gsap } from '@/lib/gsap';
 import { mq } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 import { forBrands } from '@/content/v3/brands';
-import { enquireFor } from '@/content/v3/site';
+import { enquireFor, v3 } from '@/content/v3/site';
+import { serviceByKey } from '@/content/v3/services';
 import { useNearGSAP } from '@/components/v2/flow';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { Button } from '@/components/ui/Button';
@@ -57,8 +58,9 @@ export function SolutionsStack({ id }: { id?: string }) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-4">
+                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-4">
                     <Button cta={{ label: solutions.pricing, href: enquireFor({ service: s.key }), context: s.title, track: 'brand_cta_click' }} variant="link-light" />
+                    {serviceByKey(s.key) && <Button cta={{ label: solutions.more, href: `${v3.services}/${serviceByKey(s.key)!.slug}`, context: s.title }} variant="link-light" />}
                   </div>
                 </div>
                 <div className="relative m-3 min-h-[15rem] overflow-hidden rounded-[1.5rem] border-2 border-black md:m-4 md:min-h-0">

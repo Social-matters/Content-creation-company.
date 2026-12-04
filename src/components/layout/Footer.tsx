@@ -68,7 +68,7 @@ export function Footer({ footer = liveFooter }: { footer?: FooterContent }) {
               <p className="mt-1 text-sm text-cream/50">{site.replyNote}</p>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <div className={footer.columns.length > 3 ? 'grid grid-cols-2 gap-10 sm:grid-cols-3 xl:grid-cols-5' : 'grid grid-cols-2 gap-10 sm:grid-cols-4'}>
             {footer.columns.map((col) => (
               <nav key={col.title} aria-label={col.title} data-reveal>
                 <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-orange">{col.title}</p>

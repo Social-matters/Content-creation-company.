@@ -106,4 +106,8 @@ Everything here is in `src/content/v3/`. `pnpm check:content` lists each marker.
 - [ ] **Company story and Social Matters wording** (`company.ts` → `aboutV3.story`, `aboutV3.backer`), and the footer credit "An initiative by Social Matters" (`site.ts` → `footerV3.credit`; the live site says "An Initiation by Social Matters").
 - [ ] **Insights articles**: three guides written for launch (`insights.ts`); CCC to review and approve.
 - [ ] **Client logo strip** reused from the live site: confirm permission per brand.
+- [ ] **Service pages** (scope, formats, FAQ answers): `services.ts`.
+- [ ] **Team section** on About (roles only): `company.ts` → `aboutV3.team`. Add names and photos only with consent.
+- [ ] **Testimonials**: add approved quotes to `home.ts` → `testimonialsV3.items` to show the section.
+- [ ] **Creator handles, social links and availability**: optional fields on each profile in `creators.ts`; leave empty until the creator approves.
 - [ ] **Not yet available from CCC:** team profiles, WhatsApp number, official social links, creator participation terms, data retention approach.

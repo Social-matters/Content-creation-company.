@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import { track } from '@/lib/track';
 import { caseStudies, caseTemplate as t, type CaseStudy } from '@/content/v3/work';
 import { v3 } from '@/content/v3/site';
 import { RevealText, useRevealChildren } from '@/components/ui/Reveal';
@@ -14,6 +15,7 @@ import { Icon } from '@/components/ui/Icon';
 export function CaseBody({ item }: { item: CaseStudy }) {
   const root = useRef<HTMLDivElement>(null);
   useRevealChildren(root);
+  useEffect(() => track('case_study_view', { label: item.slug }), [item.slug]);
   const next = caseStudies[(caseStudies.findIndex((c) => c.slug === item.slug) + 1) % caseStudies.length];
   const facts: [string, string][] = [
     [t.fields.brand, item.brand],
@@ -59,7 +61,7 @@ export function CaseBody({ item }: { item: CaseStudy }) {
           <Eyebrow>{`// ${t.fields.content}`}</Eyebrow>
           <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {item.content.map((m, i) => (
-              <li key={m.poster} data-reveal data-reveal-delay={i * 0.08} className={i === 1 ? 'lg:mt-16' : undefined}>
+              <li key={m.poster} data-reveal data-reveal-delay={i * 0.08}>
                 <div className="relative aspect-[9/14] overflow-hidden rounded-[1.4rem] bg-ink-2">
                   <Video media={m} sizes="(min-width: 1024px) 30vw, 45vw" className="absolute inset-0" />
                 </div>

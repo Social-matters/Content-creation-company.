@@ -1,7 +1,8 @@
 'use client';
 
 import { AnimatePresence, motion } from 'motion/react';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { uiEase } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 import { track } from '@/lib/track';
@@ -33,6 +34,22 @@ const matches = (c: Creator, f: Filters) =>
   (!f.size || c.size === f.size) &&
   (!f.language || (c.languages as string[]).includes(f.language)) &&
   (!f.type || c.type === f.type);
+
+/** `?category=food` (and the other filter names) pre-set the filters. Own Suspense boundary keeps the page prerendered. */
+function FromLink({ onLink }: { onLink: (f: Partial<Filters>) => void }) {
+  const params = useSearchParams();
+  const key = params.toString();
+  useEffect(() => {
+    const preset: Partial<Filters> = {};
+    for (const k of Object.keys(EMPTY) as Key[]) {
+      const v = params.get(k);
+      if (v && OPTIONS[k].some((o) => o.value === v)) preset[k] = v;
+    }
+    if (Object.keys(preset).length) onLink(preset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` captures every param change
+  }, [key, onLink]);
+  return null;
+}
 
 function Filter({ name, value, onChange }: { name: Key; value: string; onChange: (v: string) => void }) {
   const id = useId();
@@ -74,11 +91,15 @@ export function Directory() {
   const active = Object.values(f).some(Boolean);
   useRevealChildren(root);
   useEffect(() => track('creator_directory_view'), []);
+  const onLink = useMemo(() => (p: Partial<Filters>) => setF({ ...EMPTY, ...p }), []);
 
   return (
     <section ref={root} className="bg-cream pb-[var(--section-y)] pt-[clamp(3rem,6vw,5rem)] text-ink">
+      <Suspense fallback={null}>
+        <FromLink onLink={onLink} />
+      </Suspense>
       <div className="container-x">
-        <div role="search" aria-label="Filter creators" className="sticky top-[calc(var(--nav-h)+0.5rem)] z-20 -mx-3 rounded-[1.8rem] border-2 border-black bg-cream/95 p-3 shadow-[6px_6px_0_0_#000]">
+        <div role="search" aria-label="Filter creators" className="relative z-20 -mx-3 rounded-[1.8rem] lg:sticky lg:top-[calc(var(--nav-h)+0.5rem)] border-2 border-black bg-cream/95 p-3 shadow-[6px_6px_0_0_#000]">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
             {(Object.keys(EMPTY) as Key[]).map((k) => (
               <Filter key={k} name={k} value={f[k]} onChange={(v) => setF((prev) => ({ ...prev, [k]: v }))} />

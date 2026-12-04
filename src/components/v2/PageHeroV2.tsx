@@ -23,6 +23,8 @@ type Props = {
   size?: 'd1' | 'd2';
   /** Makes this hero a link target; its heading takes focus when someone lands on it. */
   id?: string;
+  /** 'long': a smaller desktop size for long titles (case studies, articles). */
+  fit?: 'long';
   children?: ReactNode;
 };
 
@@ -30,7 +32,7 @@ type Props = {
  * v2 inner-page hero: content with room around it, media in a frame beside it (if any).
  * Curtain + zoom entrance; on scroll the content drifts up and the film drifts slower.
  */
-export function PageHeroV2({ badge, headline, lead, ctas, media, mobileMedia, size = 'd1', id, children }: Props) {
+export function PageHeroV2({ badge, headline, lead, ctas, media, mobileMedia, size = 'd1', id, fit, children }: Props) {
   const root = useRef<HTMLElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const { entranceDone } = useUI();
@@ -90,7 +92,7 @@ export function PageHeroV2({ badge, headline, lead, ctas, media, mobileMedia, si
               <Badge tone="glass">{badge}</Badge>
             </div>
           )}
-          <Headline as="h1" lines={headline} size={size} tone="dark" play={entranceDone} delay={0.3} className={media ? 'lg:text-[min(5.4vw,10.5vh)]' : undefined} focusTarget={Boolean(id)} />
+          <Headline as="h1" lines={headline} size={size} tone="dark" play={entranceDone} delay={0.3} className={cn(media && (fit === 'long' ? 'lg:text-[min(3.6vw,7vh)]' : 'lg:text-[min(5.4vw,10.5vh)]'), fit === 'long' && 'max-sm:text-[clamp(2rem,8.4vw,2.6rem)]')} focusTarget={Boolean(id)} />
           {lead && (
             <p data-in className="text-lead max-w-xl text-cream/75">
               {lead}

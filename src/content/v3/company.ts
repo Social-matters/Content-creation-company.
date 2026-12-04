@@ -22,12 +22,24 @@ export const aboutV3 = {
   },
   approach: {
     label: '// How we work',
-    headline: ['Four things', { before: 'we ', accent: "don't bend on.", style: 'block' }] satisfies Headline,
+    headline: ['Four things', "we don't", { accent: 'bend on.', style: 'block' }] satisfies Headline,
     items: [
       { n: '01', title: 'People first', body: 'Creators are matched by people who watch their work, not by follower count alone.' },
       { n: '02', title: 'Clear briefs', body: 'Creators know what is expected, brands know what is coming, before anyone starts.' },
       { n: '03', title: 'Honest numbers', body: 'We report what we can verify, with the period and the source. Nothing invented.' },
       { n: '04', title: 'Made for India', body: 'Cities, languages and audiences across the country, not just the metros.' },
+    ],
+  },
+  team: {
+    label: '// The team',
+    headline: ['Who you', { before: 'work ', accent: 'with.', style: 'block' }] satisfies Headline,
+    body: 'One team covers the whole job. Profiles with names and photos are added once each person approves them.',
+    // CONFIRM: team structure with CCC; add names and photos only with each person's consent
+    items: [
+      { n: '01', title: 'Brand partnerships', body: 'Your first contact: reads the brief, scopes the plan and the proposal.' },
+      { n: '02', title: 'Creator network', body: 'Reviews applications, knows the creators, builds every shortlist.' },
+      { n: '03', title: 'Campaign management', body: 'Briefs, approvals, posting schedules and reporting, day to day.' },
+      { n: '04', title: 'Production', body: 'Shoots, crews, casting and the edit, from concept to delivery.' },
     ],
   },
   backer: {

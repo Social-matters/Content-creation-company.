@@ -16,14 +16,12 @@ import { Video } from '@/components/ui/Video';
 import { Icon } from '@/components/ui/Icon';
 import { SampleTag } from './SampleTag';
 
-/** Editorial rhythm: wide, narrow, narrow, wide… on a 12-column grid. */
-const SPAN = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7'];
-
-function CaseTile({ item, i }: { item: CaseStudy; i: number }) {
+/** One case study: footage, then brand, objective, platforms and deliverables (brief §5, section 7). */
+function CaseTile({ item }: { item: CaseStudy }) {
   const [hover, setHover] = useState(false);
   return (
-    <article onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="group relative flex h-full flex-col">
-      <div data-case-media className={cn('relative overflow-hidden rounded-[1.6rem] bg-ink-2', i % 4 === 0 || i % 4 === 3 ? 'aspect-[16/11]' : 'aspect-[4/5] lg:aspect-[16/14]')} data-cursor={workPage.view}>
+    <article onPointerEnter={() => setHover(true)} onPointerLeave={() => setHover(false)} className="group relative flex w-full flex-col">
+      <div data-case-media className="relative aspect-[16/11] overflow-hidden rounded-[1.6rem] bg-ink-2" data-cursor={workPage.view}>
         <div data-case-zoom className="absolute inset-0">
           <Video media={item.cover} mode="hover" active={hover} sizes="(min-width: 1024px) 50vw, 92vw" className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]" />
         </div>
@@ -39,16 +37,29 @@ function CaseTile({ item, i }: { item: CaseStudy; i: number }) {
           <Icon name="arrowUpRight" size={18} />
         </span>
       </div>
-      <div className="mt-5 flex flex-col gap-2">
-        <p className="flex flex-wrap items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-current/60">
-          {item.industry} · {item.platforms.join(', ')}
-          <SampleTag>{sampleTags.caseStudy}</SampleTag>
+      <div className="mt-5 flex flex-1 flex-col gap-3">
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.1em] opacity-60">
+          <span>{item.brand}</span>
+          <span aria-hidden>·</span>
+          <span>{item.platforms.join(', ')}</span>
         </p>
         <h3 className="max-w-[30ch] font-display text-[clamp(1.3rem,2.2vw,1.9rem)] leading-[1.02]">
           <TLink href={`${v3.work}/${item.slug}`} data-track="case_study_view" className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline">
             {item.title}
           </TLink>
         </h3>
+        <p className="max-w-xl text-[0.95rem] opacity-70">
+          <span className="font-semibold opacity-100">{workPage.objective}: </span>
+          {item.objective}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+          {item.deliverables.map((d) => (
+            <span key={d} className="rounded-full border border-current/25 px-3 py-1 text-[0.8rem] font-medium">
+              {d}
+            </span>
+          ))}
+          <SampleTag>{sampleTags.caseStudy}</SampleTag>
+        </div>
       </div>
     </article>
   );
@@ -58,10 +69,10 @@ function CaseTile({ item, i }: { item: CaseStudy; i: number }) {
  * Case-study grid. Each frame opens with a clip-path curtain as it arrives. With `filters`, a pill
  * bar filters by work type (Our Work page); otherwise it's the teaser with the logo strip.
  */
-export function WorkGrid({ filters = false, limit, tone = 'dark', intro = true }: { filters?: boolean; limit?: number; tone?: 'dark' | 'light'; intro?: boolean }) {
+export function WorkGrid({ filters = false, limit, tone = 'dark', intro = true, only }: { filters?: boolean; limit?: number; tone?: 'dark' | 'light'; intro?: boolean; /** Show only case studies with any of these tags (service pages). */ only?: readonly WorkFilter[] }) {
   const root = useRef<HTMLElement>(null);
   const [filter, setFilter] = useState<WorkFilter | null>(null);
-  const items = caseStudies.filter((c) => !filter || c.tags.includes(filter)).slice(0, limit);
+  const items = caseStudies.filter((c) => (!filter || c.tags.includes(filter)) && (!only || c.tags.some((t) => only.includes(t)))).slice(0, limit);
   const dark = tone === 'dark';
 
   useNearGSAP(root, (el) => {
@@ -106,14 +117,14 @@ export function WorkGrid({ filters = false, limit, tone = 'dark', intro = true }
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.4, ease: uiEase }}
-            className="mt-[clamp(3rem,6vw,5rem)] grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20"
+            className="mt-[clamp(3rem,6vw,5rem)] grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:gap-x-8 lg:gap-y-16"
           >
-            {items.map((item, i) => (
-              <li key={item.slug} className={cn(SPAN[i % 4], i % 4 === 2 && 'lg:mt-24', i % 4 === 1 && 'lg:mt-40')}>
-                <CaseTile item={item} i={i} />
+            {items.map((item) => (
+              <li key={item.slug} className="flex">
+                <CaseTile item={item} />
               </li>
             ))}
-            {!items.length && <li className="text-lead opacity-70 sm:col-span-2 lg:col-span-12">{workPage.empty}</li>}
+            {!items.length && <li className="text-lead opacity-70 sm:col-span-2">{workPage.empty}</li>}
           </motion.ul>
         </AnimatePresence>
 

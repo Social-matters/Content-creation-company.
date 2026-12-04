@@ -61,7 +61,7 @@ export function EnquireSection() {
       <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
         <div className="flex flex-col gap-8 lg:sticky lg:top-[calc(var(--nav-h)+2rem)] lg:h-fit">
           <Eyebrow>{enquire.label}</Eyebrow>
-          <Headline lines={enquire.headline} size="d2" tone="dark" focusTarget />
+          <Headline lines={enquire.headline} size="d3" tone="dark" focusTarget />
           <p data-reveal className="text-lead max-w-md text-cream/75">
             {enquire.body}
           </p>

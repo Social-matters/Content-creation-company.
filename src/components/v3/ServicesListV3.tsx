@@ -10,12 +10,13 @@ import { useRevealChildren } from '@/components/ui/Reveal';
 import { SectionIntro } from '@/components/sections/SectionIntro';
 import { TLink } from '@/components/ui/TLink';
 import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
 
 /**
  * "What we do" as an editorial index: six big rows. On a fine pointer a framed preview follows
  * the cursor and cross-fades to the hovered service; on touch each row carries its own thumbnail.
  */
-export function ServicesListV3() {
+export function ServicesListV3({ intro = true }: { intro?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -51,9 +52,9 @@ export function ServicesListV3() {
   return (
     <section ref={root} id="what-we-do" className="relative bg-ink py-[var(--section-y)] text-cream">
       <div className="container-x">
-        <SectionIntro label={services.label} headline={services.headline} body={services.body} tone="dark" layout="split" />
+        {intro && <SectionIntro label={services.label} headline={services.headline} body={services.body} tone="dark" layout="split" />}
 
-        <div data-list className="relative mt-[clamp(3.5rem,7vw,6rem)]" onPointerLeave={() => setActive(null)}>
+        <div data-list className={cn('relative', intro && 'mt-[clamp(3.5rem,7vw,6rem)]')} onPointerLeave={() => setActive(null)}>
           {/* Cursor preview (desktop, fine pointer) */}
           <div
             ref={preview}
@@ -73,7 +74,6 @@ export function ServicesListV3() {
               <li key={s.key} data-reveal className="border-t border-cream/15">
                 <TLink
                   href={services.href(s.key)}
-                  data-track="brand_cta_click"
                   onPointerEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive(null)}
@@ -95,6 +95,11 @@ export function ServicesListV3() {
             ))}
           </ol>
         </div>
+        {intro && (
+          <div className="mt-10">
+            <Button cta={services.all} variant="outline-dark" />
+          </div>
+        )}
       </div>
     </section>
   );

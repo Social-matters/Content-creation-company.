@@ -7,7 +7,7 @@ export const forBrands = {
   meta: { title: 'For brands: start a campaign', description: 'Influencer campaigns, UGC production, content production, celebrity and talent collaborations and brand activations, planned and run by one team.' },
   hero: {
     badge: 'For brands',
-    headline: ['Your brand', 'needs more than', { before: 'just ', accent: 'content.', style: 'block' }] satisfies Headline,
+    headline: ['Your brand', 'needs more', 'than just', { accent: 'content.', style: 'block' }] satisfies Headline,
     lead: 'It needs the right people to tell its story. We help brands discover creators, execute influencer campaigns, produce UGC and create content that connects with real audiences.',
     ctas: [
       { label: 'Start a campaign', href: `#${anchors.enquire}`, track: 'brand_cta_click' },
@@ -19,6 +19,7 @@ export const forBrands = {
     headline: ['What you', { before: 'can ', accent: 'get from us.', style: 'orange' }] satisfies Headline,
     body: 'Each one can run on its own or as part of one campaign.',
     pricing: 'Contact for pricing',
+    more: 'Learn more',
     items: [
       { key: 'influencer', n: '01', title: 'Influencer Campaigns', body: 'Creator discovery, shortlisting, negotiation and coordination, briefing, publishing coordination and reporting.', facts: ['Discovery & shortlisting', 'Briefing', 'Reporting'], media: assets.mosaic[6] },
       { key: 'ugc', n: '02', title: 'UGC Production', body: 'Creator videos, product demonstrations, testimonials, unboxing and ad-creative assets.', facts: ['Product demos', 'Unboxing', 'Ad creatives'], media: assets.mosaic[10] },
@@ -41,6 +42,15 @@ export const forBrands = {
       { key: 'content-engine', name: 'Content Engine', scope: 'Recurring UGC, creator content, brand shoots, reels and photography.', for: 'Brands that post and advertise every week' },
     ],
   },
+  creators: {
+    label: '// Creators for every brief',
+    headline: ['Every niche.', { before: 'Every ', accent: 'city.', style: 'block' }] satisfies Headline,
+    body: 'Influencers, UGC creators, photographers, videographers, models and actors, across categories and languages. Pick a category to see who is in the network.',
+    types: ['Nano to macro influencers', 'UGC creators', 'Photographers', 'Videographers', 'Models', 'Actors', 'Regional-language creators'],
+    typesLabel: 'Creator types',
+    categoriesLabel: 'Browse by category',
+    cta: { label: 'Browse the directory', href: v3.directory, track: 'creator_directory_view' } satisfies Cta,
+  },
   faq: {
     label: '// Brand FAQs',
     headline: ['Before you', { accent: 'ask.', style: 'orange' }] satisfies Headline,
@@ -56,7 +66,7 @@ export const forBrands = {
   },
   enquire: {
     label: '// Start a campaign',
-    headline: ['Tell us', { before: 'about the ', accent: 'brief.', style: 'block' }] satisfies Headline,
+    headline: ['Tell us', 'about', { before: 'the ', accent: 'brief.', style: 'block' }] satisfies Headline,
     body: 'A few details and we come back with creators, formats and a plan. No obligation.',
     next: [
       { title: 'We read every brief', body: 'Someone on the team reviews it and checks fit.' },

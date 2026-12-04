@@ -123,6 +123,7 @@ export const workPage = {
     lead: 'Campaigns, shoots and creator days. Each one shows the brief, who made it, what went out, and what it did.',
   },
   filterLabel: 'Filter by',
+  objective: 'Objective',
   all: 'All work',
   view: 'Read the case study',
   empty: 'No case studies in this category yet.',

@@ -49,12 +49,21 @@ export const audiencesV3 = {
 } as const;
 
 export type ServiceKey = 'influencer' | 'ugc' | 'production' | 'celebrity' | 'meme' | 'activations';
+/** Service page slugs (content/v3/services.ts). */
+const serviceSlugs: Record<ServiceKey, string> = {
+  influencer: 'influencer-marketing',
+  ugc: 'ugc-creator-content',
+  production: 'brand-shoots-production',
+  celebrity: 'celebrity-talent-collaborations',
+  meme: 'meme-community-marketing',
+  activations: 'creator-activations-experiences',
+};
 
 export const servicesV3 = {
   label: '// What we do',
   headline: ['Six ways', { before: 'to ', accent: 'get seen.', style: 'orange' }] satisfies Headline,
   body: 'Pick one, or combine them under one brief. One team plans and runs it.',
-  enquire: 'Enquire',
+  enquire: 'Learn more',
   items: [
     { key: 'influencer', title: 'Influencer Marketing', body: 'Creator discovery and matching, campaign planning, briefing, coordination, publishing and reporting.', media: assets.mosaic[6] },
     { key: 'ugc', title: 'UGC & Creator Content', body: 'Creator-led videos and photographs for organic social, product storytelling and paid advertising.', media: assets.mosaic[3] },
@@ -63,7 +72,8 @@ export const servicesV3 = {
     { key: 'meme', title: 'Meme & Community Marketing', body: 'Culture-led campaigns, meme-page collaborations and community activations.', media: assets.categories.lifestyle },
     { key: 'activations', title: 'Creator Activations & Experiences', body: 'Creator visits, store activations, content days and multi-creator events.', media: assets.ctaCreator },
   ] satisfies { key: ServiceKey; title: string; body: string; media: MediaSlot }[],
-  href: (key: ServiceKey) => enquireFor({ service: key }),
+  href: (key: ServiceKey) => `${v3.services}/${serviceSlugs[key]}`,
+  all: { label: 'All services', href: v3.services } satisfies Cta,
 } as const;
 
 export const creatorsPreviewV3 = {
@@ -99,6 +109,16 @@ export const howV3 = {
     { n: '04', title: 'Measure and grow', body: 'You receive the agreed content links and performance reporting where available.', media: assets.mosaic[14] },
   ] satisfies { n: string; title: string; body: string; media: MediaSlot }[],
   stepOf: 'of',
+} as const;
+
+/**
+ * Testimonials (brief §5, section 9): only genuine, permission-approved quotes with a real name,
+ * role and company. The section stays hidden while this list is empty.
+ */
+export const testimonialsV3 = {
+  label: '// In their words',
+  headline: ['Heard from', { accent: 'the people.', style: 'orange' }] satisfies Headline,
+  items: [] as { quote: string; name: string; role: string; company: string }[],
 } as const;
 
 export const finalV3 = {

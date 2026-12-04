@@ -99,7 +99,23 @@ export function ApplyProcess() {
             </li>
           ))}
         </ol>
-        <aside data-reveal className="mt-[clamp(3.5rem,7vw,5rem)] grid gap-3 rounded-[1.6rem] border-2 border-dashed border-black bg-white/60 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6 sm:p-8">
+        <div className="mt-[clamp(3.5rem,7vw,5rem)]">
+          <p data-reveal className="font-mono text-[0.75rem] font-bold uppercase tracking-[0.12em] text-orange-text">
+            {process.statusesLabel}
+          </p>
+          <dl className="mt-5 grid gap-px overflow-hidden rounded-[1.6rem] border-2 border-black bg-black sm:grid-cols-2 lg:grid-cols-3">
+            {process.statuses.map((st, i) => (
+              <div key={st.name} className="flex flex-col gap-1.5 bg-white p-5 sm:p-6">
+                <dt className="flex items-center gap-2.5 font-semibold">
+                  <span aria-hidden className={`size-2.5 rounded-full ${i === 3 ? 'bg-orange' : i === 4 ? 'bg-stone' : 'border-2 border-black'}`} />
+                  {st.name}
+                </dt>
+                <dd className="text-[0.95rem] text-ink/70">{st.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <aside data-reveal className="mt-6 grid gap-3 rounded-[1.6rem] border-2 border-dashed border-black bg-white/60 p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-6 sm:p-8">
           <p className="font-mono text-[0.75rem] font-bold uppercase tracking-[0.12em] text-orange-text">{process.note.title}</p>
           <p className="max-w-3xl text-ink/80">{process.note.body}</p>
         </aside>

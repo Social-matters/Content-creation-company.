@@ -14,7 +14,7 @@ export default function OurWorkPage() {
     <>
       <PageHeroV2 {...workPage.hero} media={assets.categories.lifestyle} />
       <WorkGrid filters tone="light" intro={false} />
-      <ContentWall under="bg-cream" />
+      <ContentWall flush />
       <FinalCtaV3 />
     </>
   );
